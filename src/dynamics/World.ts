@@ -807,6 +807,13 @@ export class World {
   step(timeStep: number, velocityIterations?: number, positionIterations?: number): void {
     this.publish("pre-step", timeStep);
 
+    // Hooks whose time is up are released before the solver runs, so the cargo
+    // behaves as an ordinary free body for the whole of this step and keeps the
+    // horizontal velocity it inherited from the spreader.
+    if (timeStep > 0.0) {
+      this.releaseExpiredHooks();
+    }
+
     if ((velocityIterations | 0) !== velocityIterations) {
       // TODO: remove this in future
       velocityIterations = 0;
@@ -865,12 +872,38 @@ export class World {
 
     this.m_locked = false;
 
+    // Count the completed step against every hook still attached. A hook that
+    // reaches its duration here is released at the start of the next step.
+    if (timeStep > 0.0) {
+      for (let j = this.m_jointList; j; j = j.m_next) {
+        const hook = j as Joint & { _advanceHook?: (dt: number) => void };
+        if (typeof hook._advanceHook === "function") {
+          hook._advanceHook(timeStep);
+        }
+      }
+    }
+
     let callback: (world: World) => unknown;
     while ((callback = this.m_step_callback.shift())) {
       callback(this);
     }
 
     this.publish("post-step", timeStep);
+  }
+
+  /**
+   * Release every hook joint whose hook duration has elapsed. The carried body
+   * keeps its current velocity and is no longer constrained.
+   *
+   * @internal
+   */
+  releaseExpiredHooks(): void {
+    for (let j = this.m_jointList; j; j = j.m_next) {
+      const hook = j as Joint & { isHooked?: () => boolean };
+      if (typeof hook.isHooked === "function" && !hook.isHooked()) {
+        this.queueUpdate((world) => world.destroyJoint(j));
+      }
+    }
   }
 
   /**

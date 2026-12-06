@@ -101,15 +101,19 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "type": { "type": "string", "enum": [
-          "distance-joint",
-          "friction-joint",
-          "motor-joint",
-          "prismatic-joint",
-          "revolute-joint",
-          "weld-joint",
-          "wheel-joint"
-        ] },
+        "type": {
+          "type": "string",
+          "enum": [
+            "distance-joint",
+            "friction-joint",
+            "hook-joint",
+            "motor-joint",
+            "prismatic-joint",
+            "revolute-joint",
+            "weld-joint",
+            "wheel-joint"
+          ]
+        },
         "bodyA": { "$ref": "#Ref" },
         "bodyB": { "$ref": "#Ref" },
         "collideConnected": { "type": "boolean" },
@@ -142,6 +146,9 @@
         "correctionFactor": { "type": "number" },
         "maxForce": { "type": "number" },
         "maxTorque": { "type": "number" },
+
+        "hookDuration": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
+        "hookElapsed": { "anyOf": [{ "type": "number" }, { "type": "null" }] },
 
         "groundAnchorA": { "$ref": "#Vec2" },
         "groundAnchorB": { "$ref": "#Vec2" },

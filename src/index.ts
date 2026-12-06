@@ -37,6 +37,7 @@ export * from "./collision/shape/CollideEdgePolygon";
 export * from "./dynamics/joint/DistanceJoint";
 export * from "./dynamics/joint/FrictionJoint";
 export * from "./dynamics/joint/GearJoint";
+export * from "./dynamics/joint/HookJoint";
 export * from "./dynamics/joint/MotorJoint";
 export * from "./dynamics/joint/MouseJoint";
 export * from "./dynamics/joint/PrismaticJoint";

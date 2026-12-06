@@ -13,6 +13,7 @@ import { CircleShape } from "../collision/shape/CircleShape";
 import { DistanceJoint } from "../dynamics/joint/DistanceJoint";
 import { FrictionJoint } from "../dynamics/joint/FrictionJoint";
 import { GearJoint } from "../dynamics/joint/GearJoint";
+import { HookJoint } from "../dynamics/joint/HookJoint";
 import { MotorJoint } from "../dynamics/joint/MotorJoint";
 import { MouseJoint } from "../dynamics/joint/MouseJoint";
 import { PrismaticJoint } from "../dynamics/joint/PrismaticJoint";
@@ -57,6 +58,7 @@ const DESERIALIZE_BY_TYPE_FIELD = {
   [DistanceJoint.TYPE]: DistanceJoint,
   [FrictionJoint.TYPE]: FrictionJoint,
   [GearJoint.TYPE]: GearJoint,
+  [HookJoint.TYPE]: HookJoint,
   [MotorJoint.TYPE]: MotorJoint,
   [MouseJoint.TYPE]: MouseJoint,
   [PrismaticJoint.TYPE]: PrismaticJoint,
